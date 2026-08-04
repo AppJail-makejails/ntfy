@@ -1,5 +1,6 @@
 ARG ntfy_from=ghcr.io/appjail-makejails/ntfy
 ARG ntfy_tag=latest
 
+OPTION container=boot
 OPTION overwrite=force
 OPTION from=${ntfy_from}:${ntfy_tag}
