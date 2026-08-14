@@ -14,7 +14,7 @@ LABEL org.opencontainers.image.title="Ntfy" \
 RUN set -xe; \
     \
     pkg update; \
-    pkg install -U go-ntfy; \
+    pkg install go-ntfy; \
     \
     if [ -z "${NO_PKGCLEAN}" ]; then \
         pkg clean -a; \
