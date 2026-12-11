@@ -1,0 +1,73 @@
+services:
+  ntfy:
+    image: ghcr.io/appjail-makejails/ntfy:15.1
+    restart: unless-stopped
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - /containers/ntfy/var_cache_ntfy:/var/cache/ntfy
+      - /containers/ntfy/usr_local_etc_ntfy:/usr/local/etc/ntfy
+    environment:
+      NTFY_AUTH_DEFAULT_ACCESS: read-write
+      NTFY_AUTH_FILE: /var/cache/ntfy/user.db
+      NTFY_BASE_URL: ""
+      NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
+      NTFY_LISTEN_HTTP: :8080
+      TZ: ""
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: ntfy
+  description: ntfy (pronounced "notify") is a simple HTTP-based pub-sub notification service. With ntfy, you can send notifications to your phone or desktop via scripts from any computer, without having to sign up or pay any fees. If you'd like to run your own instance of the service, you can easily do so since ntfy is open source.
+  category: Automation & Comms
+  upstream_url: https://github.com/binwiederhier/ntfy
+  web_url: https://ntfy.sh
+  appjail: true
+  docs:
+    ports:
+      "8080": Web UI
+    volumes:
+      /var/cache/ntfy:
+        desc: Message cache, attachments and user database
+        level: primary
+      /usr/local/etc/ntfy:
+        desc: Server configuration (server.yml)
+        level: primary
+    env:
+      NTFY_AUTH_DEFAULT_ACCESS:
+        desc: Default access for anonymous users. Deny-all requires creating users first
+        type: choice
+        level: advanced
+        options:
+          - read-write
+          - read-only
+          - write-only
+          - deny-all
+      NTFY_AUTH_FILE:
+        desc: User database for access control
+        level: advanced
+      NTFY_BASE_URL:
+        desc: Public URL of this server, used in links and attachments
+        type: public_url
+        level: options
+        optional: true
+      NTFY_CACHE_FILE:
+        desc: Message cache database. Without it messages are kept in memory only
+        level: advanced
+      NTFY_LISTEN_HTTP:
+        desc: Address and port the server listens on
+        level: advanced
+      TZ:
+        desc: Timezone (IANA name)
+        level: options
+        optional: true
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced

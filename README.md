@@ -75,6 +75,12 @@ volumes:
 
 ### Environment (OCI image)
 
+* `NTFY_AUTH_DEFAULT_ACCESS` (default: `read-write`): Default access for anonymous users. Deny-all requires creating users first
+* `NTFY_AUTH_FILE` (default: `/var/cache/ntfy/user.db`): User database for access control
+* `NTFY_BASE_URL` (optional): Public URL of this server, used in links and attachments
+* `NTFY_CACHE_FILE` (default: `/var/cache/ntfy/cache.db`): Message cache database. Without it messages are kept in memory only
+* `NTFY_LISTEN_HTTP` (default: `:8080`): Address and port the server listens on
+* `TZ` (optional): Timezone (IANA name)
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
