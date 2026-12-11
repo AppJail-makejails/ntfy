@@ -4,7 +4,7 @@ ntfy (pronounced "notify") is a simple HTTP-based pub-sub notification service. 
 
 ntfy.sh
 
-<img src="https://camo.githubusercontent.com/bb33a92ccf2cc350e8fc95bf49c991ba00f8bee6557a361727c0136df7a5e473/68747470733a2f2f6e7466792e73682f5f6e6578742f7374617469632f6d656469612f6c6f676f2e30373766366131332e737667" width="30%" height="auto" alt="ntfy logo">
+<img src="https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png" width="30%" height="auto" alt="ntfy logo">
 
 ## How to use this Makejail
 
